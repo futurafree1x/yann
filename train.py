@@ -1,6 +1,7 @@
 import random as rnd
 import nn
 from util import load_data
+import json
  
 rnd.seed(0)   # same 'random' starting weights every run so results are reproducible
 
@@ -49,8 +50,8 @@ def accuracy(images, labels):
 # --- run ---
 
 
-train_images, train_labels = load_data("data/mnist_train.csv", 1000)
-test_images, test_labels = load_data("data/mnist_test.csv", 500)
+train_images, train_labels = load_data("data/mnist_train.csv", 10000)
+test_images, test_labels = load_data("data/mnist_test.csv", 1000)
 learning_rate = 0.1
 
 print("before training: test accuracy", accuracy(test_images, test_labels))
@@ -67,3 +68,7 @@ for epoch in range(3):
     print("epoch", epoch + 1,
           "| train accuracy", accuracy(train_images, train_labels),
           "| test accuracy", accuracy(test_images, test_labels))
+
+with open("parameters.json", "w") as f:
+    json.dump({"w1": w1, "b1": b1, "w2": w2, "b2": b2}, f)
+print("saved parameters.json")
